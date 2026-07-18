@@ -29,6 +29,7 @@ export default function RootLayout({
               RV International
             </Link>
             <nav className="nav-links" aria-label="Primary navigation">
+              <Link href="/">Home</Link>
               <Link href="/about">About Us</Link>
               <Link href="/services">Services</Link>
               <Link href="/contact">Contact Us</Link>
