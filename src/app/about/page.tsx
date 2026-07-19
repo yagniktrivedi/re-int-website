@@ -11,19 +11,19 @@ const story = [
 const amlItems = [
   {
     title: "AML Policy Statement",
-    body: "RV International FZCO is committed to complying with all applicable local and international regulations aimed at preventing money laundering and the financing of terrorism.",
+    body: "RV International FZCO is committed to complying with all applicable local and international regulations aimed at preventing money laundering and the financing of terrorism. We maintain strict procedural and control measures to support global efforts against illicit financial activity. Our AML framework is reviewed regularly to ensure it remains aligned with evolving regulatory requirements and industry best practices.",
   },
   {
     title: "Enhanced Due Diligence",
-    body: "Enhanced Due Diligence is applied whenever a transaction or customer profile presents elevated risk or appears unusual.",
+    body: "Enhanced Due Diligence (EDD) is applied whenever a transaction or customer profile presents elevated risk or appears unusual. In such cases, additional documentation, clarification, or verification is requested before any transaction proceeds.",
   },
   {
     title: "Responsible Gold Policy Statement",
-    body: "We adhere to the OECD Due Diligence Guidance for Responsible Supply Chains of Minerals from Conflict-Affected and High-Risk Areas, including the Gold Supplement.",
+    body: "RV International FZCO adheres to the OECD Due Diligence Guidance for Responsible Supply Chains of Minerals from Conflict‑Affected and High‑Risk Areas, including the Gold Supplement. \n We do not engage with, or support, any entity involved in forced labor, child labor, human rights abuses, corruption, or misrepresentation of mineral origin, taxes, or royalties. \n We are committed to maintaining the highest ethical standards across our operations and ensuring that our sourcing practices reflect integrity, transparency, and responsible conduct. Our Responsible Gold Policy operates in alignment with our AML framework and applicable international regulations.",
   },
   {
     title: "Escalation System",
-    body: "An independent escalation mechanism allows employees, partners, and supply-chain participants to report irregularities.",
+    body: "RV International maintains an independent escalation mechanism that allows employees, partners, and supply‑chain participants to report any irregularities. Concerns may include suspected money laundering, potential terrorist financing, or questionable sourcing practices. Where necessary, such matters are escalated to the appropriate regulatory authorities.",
   },
 ];
 
