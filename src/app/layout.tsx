@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SiteHeader from "../components/SiteHeader";
 import "./globals.css";
 import type { Metadata } from "next";
 
@@ -19,24 +20,7 @@ export default function RootLayout({
         <link rel="icon" href="/images/logo.png" />
       </head>
       <body>
-        <header className="site-header">
-          <div className="container navbar">
-            <Link href="/" className="logo-link">
-              <img
-                src="/images/logo.png"
-                alt="RV International logo"
-                className="site-logo"
-              />
-              <span>RV International</span>
-            </Link>
-            <nav className="nav-links" aria-label="Primary navigation">
-              <Link href="/">Home</Link>
-              <Link href="/about">About Us</Link>
-              <Link href="/services">Services</Link>
-              <Link href="/contact">Contact Us</Link>
-            </nav>
-          </div>
-        </header>
+        <SiteHeader />
         {children}
         <footer className="footer">
           <div className="container footer-grid">
