@@ -33,24 +33,86 @@ export default function AboutPage() {
   return (
     <main className="section section-light">
       <div className="container">
-        <p className="eyebrow">About Us</p>
-        <h1
-          className="heading"
-          style={{ fontSize: "2.4rem", marginBottom: "1rem" }}
-        >
-          Company story and compliance-led operating principles.
-        </h1>
-        <div style={{ display: "grid", gap: "1.2rem", marginTop: "1.5rem" }}>
-          {story.map((paragraph) => (
-            <p key={paragraph} style={{ margin: 0 }}>
-              {paragraph}
-            </p>
-          ))}
+        <div className="two-col" style={{ alignItems: "start", gap: "2.5rem" }}>
+          <div>
+            <p className="eyebrow">About Us</p>
+            <h1
+              className="heading"
+              style={{ fontSize: "2.4rem", marginBottom: "1rem" }}
+            >
+              Company story and compliance-led operating principles.
+            </h1>
+            <div
+              style={{ display: "grid", gap: "1.2rem", marginTop: "1.5rem" }}
+            >
+              {story.map((paragraph) => (
+                <p key={paragraph} style={{ margin: 0 }}>
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+          </div>
+          <div className="about-image-wrapper">
+            <img
+              src="/images/gold-bar-vertical.png"
+              alt="Gold bar visual"
+              className="about-image"
+            />
+          </div>
         </div>
+
         <div id="aml-policy" style={{ marginTop: "3rem" }}>
           <h2 className="heading" style={{ fontSize: "1.8rem" }}>
             AML Policy
           </h2>
+          <div className="section-panel" style={{ marginTop: "1.5rem" }}>
+            <h3 style={{ margin: "0 0 1rem", fontSize: "1.05rem" }}>
+              AML - Overview
+            </h3>
+            <div style={{ display: "grid", gap: "1rem" }}>
+              <p>
+                RV International FZCO is firmly committed to full compliance
+                with all regulatory requirements related to Anti‑Money
+                Laundering (AML) and Combating the Financing of Terrorism (CFT),
+                as mandated by the UAE and leading international regulatory
+                bodies. We align our practices with global standards established
+                by organizations such as the Financial Action Task Force (FATF),
+                the United Nations, the European Union, the Organization of
+                American States, the Office of Foreign Assets Control (OFAC),
+                and relevant UAE regulatory authorities, including the Central
+                Bank of the UAE.
+              </p>
+              <p>
+                Within the UAE, AML oversight is led by the Central Bank’s
+                Anti‑Money Laundering and Suspicious Cases Unit (AMLSCU), which
+                sets the framework for monitoring, reporting, and preventing
+                illicit financial activity. The UAE Government has continuously
+                strengthened its AML/CFT regime since 2001, enhancing
+                transparency, improving financial monitoring, and supporting
+                global efforts to combat money laundering and terrorist
+                financing.
+              </p>
+              <p>
+                RV International FZCO upholds these standards through strict
+                internal controls, rigorous due‑diligence procedures, and a
+                zero‑tolerance approach toward any activity that may facilitate
+                financial crime. Our policies ensure that all employees,
+                partners, and associated persons operate with the highest level
+                of integrity and in full alignment with both national and
+                international AML/CFT regulations.
+              </p>
+              <p>
+                The UAE has enacted two laws that serve as the foundation for
+                the country’s Anti Money Laundering (AML) and counterterrorist
+                financing (CTF) efforts: Law No 4/2002, the Anti-Money
+                Laundering law, and Law No. 1/2004, the counterterrorism law.
+                Although the Anti-Money Laundering law criminalizes money
+                laundering, it is administrative Regulation No. 24/2000 that
+                provides guidelines for how financial institutions are to
+                monitor for money laundering activity.
+              </p>
+            </div>
+          </div>
           <div className="accordion" style={{ marginTop: "1rem" }}>
             {amlItems.map((item, index) => {
               const isOpen = openIndex === index;
@@ -62,13 +124,14 @@ export default function AboutPage() {
                     aria-expanded={isOpen}
                   >
                     {item.title}
-                    <span className={`accordion-icon ${isOpen ? "open" : ""}`}>
-                      +
-                    </span>
+                    <span className="accordion-icon">{isOpen ? "▴" : "▾"}</span>
                   </button>
-                  {isOpen ? (
-                    <div className="accordion-content">{item.body}</div>
-                  ) : null}
+                  <div
+                    className={`accordion-content ${isOpen ? "open" : ""}`}
+                    aria-hidden={!isOpen}
+                  >
+                    {item.body}
+                  </div>
                 </div>
               );
             })}

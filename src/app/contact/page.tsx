@@ -1,4 +1,78 @@
+"use client";
+
+import { useState } from "react";
+
+const APPS_SCRIPT_URL =
+  "https://script.google.com/macros/s/AKfycbzSRvf76uqmDbybvCgayNcV60M1ejx20g4QWNbJBfppgPvwZ8sYq9T5a2aDiIvxHts2NA/exec"; // deploy Apps Script and paste URL here
+
 export default function ContactPage() {
+  const [status, setStatus] = useState("idle");
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  async function handleSubmit(e: any) {
+    e.preventDefault();
+    const formEl = e.currentTarget as HTMLFormElement;
+    const form = new FormData(formEl);
+    const params = new URLSearchParams();
+    for (const [key, value] of form.entries()) {
+      params.append(key, String(value));
+    }
+
+    setStatus("submitting");
+    setErrorMessage(null);
+    try {
+      // Send URL-encoded form data so Apps Script can parse e.parameter reliably.
+      const res = await fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+        body: params.toString(),
+      });
+
+      // Attempt to read response text for diagnostics
+      let text = "";
+      try {
+        text = await res.text();
+      } catch (e) {
+        console.warn("Could not read response text", e);
+      }
+
+      if (!res.ok) {
+        console.error("Non-OK response", res.status, text);
+        setErrorMessage(text || `Status ${res.status}`);
+        setStatus("error");
+        return;
+      }
+
+      // If server returns JSON with {status: 'error'}, treat as error
+      try {
+        const j = JSON.parse(text || "{}");
+        if (j && j.status === "error") {
+          console.error("Server error response:", j);
+          setErrorMessage(j.message || "Server error");
+          setStatus("error");
+          return;
+        }
+      } catch (err) {
+        // not JSON — continue
+      }
+
+      // Success
+      console.info("Submission response:", text);
+      setStatus("success");
+      try {
+        formEl.reset();
+      } catch (err) {
+        console.warn("Could not reset form element", err);
+      }
+    } catch (err: any) {
+      console.error(err);
+      setErrorMessage(String(err.message || err));
+      setStatus("error");
+    }
+  }
+
   return (
     <main className="section">
       <div className="container">
@@ -160,7 +234,7 @@ export default function ContactPage() {
           <div>
             <div className="form-card">
               <h3 style={{ marginTop: 0 }}>Send us a Message</h3>
-              <form>
+              <form onSubmit={handleSubmit}>
                 <label htmlFor="name">Full Name</label>
                 <input id="name" name="name" placeholder="Full Name" />
                 <label htmlFor="email">Email Address</label>
@@ -177,19 +251,44 @@ export default function ContactPage() {
                   type="tel"
                   placeholder="+1 (555) 000-0000"
                 />
+                <label htmlFor="address">Address (Optional)</label>
+                <input
+                  id="address"
+                  name="address"
+                  type="text"
+                  placeholder="Company or street address"
+                />
                 <label htmlFor="message">Message</label>
                 <textarea
                   id="message"
                   name="message"
                   placeholder="How can we help you?"
                 />
-                <button
-                  className="btn btn-primary"
-                  type="submit"
-                  style={{ marginTop: "0.5rem" }}
-                >
-                  Send Message
-                </button>
+                <div style={{ marginTop: "0.6rem" }}>
+                  <button
+                    className="btn btn-primary"
+                    type="submit"
+                    style={{ marginTop: "0.5rem" }}
+                    disabled={status === "submitting"}
+                  >
+                    {status === "submitting" ? "Sending..." : "Send Message"}
+                  </button>
+                  {status === "success" && (
+                    <span style={{ marginLeft: "0.8rem", color: "#9ed48a" }}>
+                      Message sent — thank you.
+                    </span>
+                  )}
+                  {status === "error" && (
+                    <span style={{ marginLeft: "0.8rem", color: "#f39c9c" }}>
+                      Submission failed. Please try again later.
+                      {errorMessage && (
+                        <div style={{ marginTop: 6, fontSize: "0.9rem" }}>
+                          <em>{errorMessage}</em>
+                        </div>
+                      )}
+                    </span>
+                  )}
+                </div>
               </form>
             </div>
           </div>
